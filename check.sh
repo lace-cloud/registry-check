@@ -20,7 +20,7 @@
 # carry none (`--view public`) and a public module's org-private child is
 # refused here, by name. `org_private` reads the organization's private rows,
 # so it needs the organization's read-only service token, and the check fails
-# up front without one. The block never holds the publish token.
+# up front without one.
 #
 # Inputs, from the action's env (action.yml maps them):
 #   LACE_TOKEN     read-only service token, required for org_private; read by the lace CLI
@@ -49,7 +49,7 @@ case "$VISIBILITY" in
   public) ;;
   org_private)
     [ -n "${LACE_TOKEN:-}" ] \
-      || fail "visibility org_private needs the token input: a read-only service token of the publishing organization (registry:read, no publish scope), so the check can read the organization's private registry. with: token: \${{ secrets.LACE_READ_TOKEN }}"
+      || fail "visibility org_private needs the token input: a read-only service token of the publishing organization (registry:read), so the check can read the organization's private registry. with: token: \${{ secrets.LACE_READ_TOKEN }}"
     ;;
   *) fail "visibility must be 'public' or 'org_private', not '${VISIBILITY}'." ;;
 esac

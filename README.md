@@ -78,9 +78,8 @@ org-private child fails the check, naming the child. Fork pull requests, which
 receive no repository secrets, are checked the same way.
 
 `visibility: org_private` reads your organization's private registry, so it
-needs the `token` input: an org service token carrying `registry:read` and no
-publish scope. Without one the check fails before it checks anything, naming
-the input. With it, the check asks the registry and validates each module as
+needs the `token` input: an org service token carrying `registry:read`.
+Without one the check fails before it checks anything, naming the input. With it, the check asks the registry and validates each module as
 that organization.
 
 ```yaml
@@ -90,10 +89,10 @@ that organization.
           visibility: org_private
 ```
 
-The `token` must carry no publish scope. Never pass the publish token to this
-action: it runs on `pull_request`, where the pull request's Terraform could
-read it. The CLI keeps every Lace credential out of Terraform's environment,
-but the check should still not hold a credential that can publish.
+The `token` is read-only: no service token can publish, since a publish is
+the publishing job's own ID token. The action runs on `pull_request`, where
+the pull request's Terraform runs; the CLI keeps every Lace credential out of
+Terraform's environment.
 
 A public check cannot see an org-private artifact. An artifact's identity
 (module, scanner, handler or agent) names no visibility, so one your
@@ -112,7 +111,7 @@ this check. An in-tree runtime cannot publish privately.
 
 | Input | Default | |
 |---|---|---|
-| `token` | none | A service token of the publishing organization carrying `registry:read` and no publish scope. Required for `visibility: org_private`; a public check sends none. |
+| `token` | none | A service token of the publishing organization carrying `registry:read`. Required for `visibility: org_private`; a public check sends none. |
 | `visibility` | `public` | `public` or `org_private`: the registry visibility the manifests publish with. |
 | `api-url` | `https://lace.cloud` | The Lace API whose registry and validator check each manifest, and the one the token belongs to. |
 

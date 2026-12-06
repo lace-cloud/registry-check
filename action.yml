@@ -9,10 +9,10 @@ inputs:
   token:
     description: >-
       A read-only Lace service token of the publishing organization
-      (registry:read, no publish scope). Required for visibility org_private,
+      (registry:read). Required for visibility org_private,
       where the check reads the organization's private registry; a public
-      check needs none and sends none. Never pass the publish token: a pull
-      request's Terraform could read it.
+      check needs none and sends none. A publish needs no token: it is the
+      publish job's own ID token.
     required: false
     default: ''
   visibility:
