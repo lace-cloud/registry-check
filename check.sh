@@ -16,8 +16,8 @@
 #     resolving its lace.cloud/ children as its publication's audience does.
 #
 # The audience is the visibility the manifests publish with. `public` needs
-# no credential: the public registry answers anyone, so both registry reads
-# carry none (`--view public`) and a public module's org-private child is
+# no credential: the Registry answers anyone for its public releases, so
+# both registry reads carry none (`--view public`) and a public module's org-private child is
 # refused here, by name. `org_private` reads the organization's private rows,
 # so it needs the organization's read-only service token, and the check fails
 # up front without one.
@@ -49,7 +49,7 @@ case "$VISIBILITY" in
   public) ;;
   org_private)
     [ -n "${LACE_TOKEN:-}" ] \
-      || fail "visibility org_private needs the token input: a read-only service token of the publishing organization (registry:read), so the check can read the organization's private registry. with: token: \${{ secrets.LACE_READ_TOKEN }}"
+      || fail "visibility org_private needs the token input: a read-only service token of the publishing organization (registry:read), so the check can read the organization's private releases. with: token: \${{ secrets.LACE_READ_TOKEN }}"
     ;;
   *) fail "visibility must be 'public' or 'org_private', not '${VISIBILITY}'." ;;
 esac
@@ -93,7 +93,7 @@ FAILED=""
 # module/<author>/<name>/<system> and named by its address,
 # lace.cloud/<author>/<name>/<system>; any other axis is asked for and named
 # as <axis>/<author>/<name>. The registry is asked as the audience reads it:
-# the public registry with no credential, or the organization the manifest's
+# for public releases with no credential, or as the organization the manifest's
 # author names (a manifest publishes only under its own organization's slug)
 # with the token.
 version_unheld() {
@@ -188,7 +188,7 @@ check_one() {
       if [ "$verdict" != already-lace-style ]; then
         echo "::error file=${manifest}::${d} validates as '${verdict}', not already-lace-style; the lace module validate report above names why and what resolves it." >&2
         problems=1
-        result="failed: verdict ${verdict}"
+        result="failed: certification ${verdict}"
       fi
     fi
   fi

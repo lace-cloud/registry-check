@@ -10,7 +10,7 @@ inputs:
     description: >-
       A read-only Lace service token of the publishing organization
       (registry:read). Required for visibility org_private,
-      where the check reads the organization's private registry; a public
+      where the check reads the organization's private releases; a public
       check needs none and sends none. A publish needs no token: it is the
       publish job's own ID token.
     required: false
@@ -18,9 +18,9 @@ inputs:
   visibility:
     description: >-
       public or org_private: the registry visibility the manifests publish
-      with. public asks the public registry, with no credential, which
-      versions it holds and validates each module's lace.cloud/ children as
-      the public registry resolves them, so an org-private child is refused.
+      with. public asks for public releases, with no credential, which
+      versions they hold and validates each module's lace.cloud/ children as
+      a public read resolves them, so an org-private child is refused.
       org_private checks the author against the token's organization before
       asking for held versions and needs the token input.
     required: false

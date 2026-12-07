@@ -48,8 +48,8 @@ For each artifact directory the pull request changes, the action requires:
   so the check asks for the module at its system,
   `module/<author>/<name>/<system>`; every other axis's identity is its
   `<axis>/<author>/<name>`;
-- for a module, that `lace module validate` passes and the verdict is
-  `already-lace-style`, resolving each `lace.cloud/` child as the module's
+- for a module, that `lace module validate` passes and the certification it
+  records is `already-lace-style`, resolving each `lace.cloud/` child as the module's
   audience does (below). A module whose child its audience cannot see fails,
   naming the child.
 
@@ -69,15 +69,15 @@ job summary holds a table of every manifest, its axis and its result.
 
 Set `visibility` to the visibility the manifests publish with.
 
-`visibility: public` (the default) needs no credential. The public registry
-answers anyone, so the check asks it with none: `lace registry get --view
-public` for the versions it holds, and `lace module validate --view public`,
+`visibility: public` (the default) needs no credential. The Registry answers
+anyone for its public releases, so the check asks with none: `lace registry
+get --view public` for the versions they hold, and `lace module validate --view public`,
 which resolves each `lace.cloud/` child as a public module's publish does. A
 public module's children must be public, so a public module that calls an
 org-private child fails the check, naming the child. Fork pull requests, which
 receive no repository secrets, are checked the same way.
 
-`visibility: org_private` reads your organization's private registry, so it
+`visibility: org_private` reads your organization's private releases, so it
 needs the `token` input: an org service token carrying `registry:read`.
 Without one the check fails before it checks anything, naming the input. With it, the check asks the registry and validates each module as
 that organization.
